@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #07070a;
+}
+
+body {
+  margin: 0;
+  background: #07070a;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+select option {
+  background: #101014;
+  color: #fff;
+}
+
+::selection {
+  background: #c8ff4d;
+  color: #07070a;
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32;
+  }
+
+  .glass-card {
+    @apply relative overflow-hidden rounded-3xl border border-white/[.09] bg-white/[.035] transition duration-500;
+  }
+
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 75% 10%, rgba(200,255,77,.09), transparent 38%);
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(200,255,77,.24);
+    transform: translateY(-5px);
+    background: rgba(255,255,255,.055);
+  }
+
+  .glass-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, #fff 0%, #c8ff4d 40%, #a78bfa 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-grid {
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black 10%, transparent 88%);
+}
+
+.project-grid {
+  background-image: linear-gradient(rgba(0,0,0,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.15) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at center, black, transparent 78%);
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
